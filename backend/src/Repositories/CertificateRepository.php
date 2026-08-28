@@ -12,7 +12,7 @@ final class CertificateRepository
     public function pdo(): PDO { return $this->pdo; }
     public function notifyStudent(?int $studentId,string $certificateUuid,string $type,string $title,string $message): void { if($studentId===null)return;$s=$this->pdo->prepare('INSERT INTO notifications (uuid,user_id,type,title,message,related_entity_type,related_entity_uuid) VALUES (UUID(),?,?,?,?,\'CERTIFICATE\',?)');$s->execute([$studentId,$type,$title,$message,$certificateUuid]); }
 
-    public function university(int $userId): ?array { $s=$this->pdo->prepare('SELECT u.id,u.uuid,up.name,up.wallet_address,up.blockchain_authorized FROM users u JOIN university_profiles up ON up.user_id=u.id WHERE u.id=? AND u.role=\'UNIVERSITY\'');$s->execute([$userId]);return $s->fetch() ?: null; }
+    public function university(int $userId): ?array { $s=$this->pdo->prepare('SELECT u.id,u.uuid,COALESCE(up.name,u.full_name) name,up.wallet_address,up.blockchain_authorized FROM users u LEFT JOIN university_profiles up ON up.user_id=u.id WHERE u.id=? AND u.role=\'UNIVERSITY\'');$s->execute([$userId]);return $s->fetch() ?: null; }
     public function studentByRoll(string $roll, int $universityId): ?int {
         $s = $this->pdo->prepare('SELECT sp.user_id FROM student_profiles sp WHERE sp.roll_number = ? LIMIT 1');
         $s->execute([$roll]);

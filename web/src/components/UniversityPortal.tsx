@@ -33,6 +33,16 @@ export const UniversityPortal: React.FC = () => {
   const [showDesignedCert, setShowDesignedCert] = useState<any>(null);
   const [copiedUuid, setCopiedUuid] = useState<string | null>(null);
 
+  // Bulk upload
+  const [showBulk, setShowBulk] = useState(false);
+  const [bulkFile, setBulkFile] = useState<File | null>(null);
+  const [bulkValidating, setBulkValidating] = useState(false);
+  const [bulkIssuing, setBulkIssuing] = useState(false);
+  const [bulkValidated, setBulkValidated] = useState<any>(null); // { validRows, invalidRows, validData, sourceFileName }
+  const [bulkResult, setBulkResult] = useState<any>(null);
+  const [bulkError, setBulkError] = useState<string | null>(null);
+  const bulkInputRef = React.useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     fetchDashboard();
     fetchNetworkInfo();
@@ -116,6 +126,36 @@ export const UniversityPortal: React.FC = () => {
     navigator.clipboard.writeText(link);
     setCopiedUuid(uuid);
     setTimeout(() => setCopiedUuid(null), 2000);
+  };
+
+  const handleBulkValidate = async (file: File) => {
+    setBulkValidating(true);
+    setBulkError(null);
+    setBulkValidated(null);
+    setBulkResult(null);
+    const res = await api.uploadBulkValidate(file);
+    setBulkValidating(false);
+    if (res.success && res.data) {
+      setBulkValidated(res.data);
+    } else {
+      setBulkError(res.error?.message || res.message || 'Validation failed.');
+    }
+  };
+
+  const handleBulkIssue = async () => {
+    if (!bulkValidated?.validData?.length) return;
+    setBulkIssuing(true);
+    setBulkError(null);
+    const res = await api.createBulkBatch(bulkValidated.validData, bulkValidated.sourceFileName || bulkFile?.name || 'upload');
+    setBulkIssuing(false);
+    if (res.success && res.data) {
+      setBulkResult(res.data);
+      setBulkValidated(null);
+      setBulkFile(null);
+      fetchDashboard();
+    } else {
+      setBulkError(res.error?.message || res.message || 'Batch creation failed.');
+    }
   };
 
   const issuedList: any[] = dashboard?.recentIssuances || dashboard?.certificates || [];
@@ -353,6 +393,112 @@ export const UniversityPortal: React.FC = () => {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Bulk Upload Panel */}
+      <div className="mt-6">
+        <button
+          onClick={() => { setShowBulk(!showBulk); setBulkValidated(null); setBulkResult(null); setBulkError(null); }}
+          className="text-[12px] px-4 py-2 rounded-lg bg-[#141414] border border-[#262626] hover:border-blue-700/50 text-neutral-300 hover:text-white transition-all font-medium"
+        >
+          {showBulk ? '✕ Close Bulk Upload' : '📂 Bulk Upload CSV / XLSX'}
+        </button>
+
+        {showBulk && (
+          <div className="mt-3 card p-5 space-y-4 animate-in">
+            <div>
+              <h3 className="text-[14px] font-bold text-white mb-1">Bulk Certificate Issuance</h3>
+              <p className="text-[12px] text-neutral-500">Upload a CSV or XLSX file. Required columns: <span className="font-mono text-neutral-400">studentName, rollNumber, degree, grade, passingYear, certificateType</span></p>
+            </div>
+
+            {bulkError && (
+              <div className="p-3 rounded-lg bg-red-950/40 border border-red-900/40 text-red-400 text-[12px]">{bulkError}</div>
+            )}
+
+            {bulkResult && (
+              <div className="p-3 rounded-lg bg-emerald-950/40 border border-emerald-900/40 text-emerald-400 text-[12px]">
+                ✓ Batch queued successfully! Batch ID: <span className="font-mono">{bulkResult.batchId || bulkResult.id || 'Processing…'}</span>
+              </div>
+            )}
+
+            {!bulkValidated ? (
+              <div
+                className="border-2 border-dashed border-[#2a2a2a] hover:border-blue-700/60 rounded-xl p-8 text-center cursor-pointer transition-colors"
+                onClick={() => bulkInputRef.current?.click()}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { setBulkFile(f); handleBulkValidate(f); } }}
+              >
+                <input
+                  ref={bulkInputRef}
+                  type="file"
+                  accept=".csv,.xlsx,.xls"
+                  className="hidden"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) { setBulkFile(f); handleBulkValidate(f); } }}
+                />
+                {bulkValidating ? (
+                  <>
+                    <div className="text-[28px] mb-2">⏳</div>
+                    <p className="text-[13px] text-neutral-400">Validating file…</p>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-[32px] mb-2">📄</div>
+                    <p className="text-[13px] text-white font-medium">Drop CSV / XLSX here or click to browse</p>
+                    <p className="text-[11px] text-neutral-500 mt-1">{bulkFile ? bulkFile.name : 'No file selected'}</p>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="flex items-center gap-4 text-[12px]">
+                  <span className="text-emerald-400 font-semibold">✓ {bulkValidated.validRows ?? bulkValidated.validData?.length ?? 0} valid rows</span>
+                  {(bulkValidated.invalidRows ?? 0) > 0 && <span className="text-red-400">✗ {bulkValidated.invalidRows} invalid rows</span>}
+                  <span className="text-neutral-500">from {bulkValidated.sourceFileName || bulkFile?.name}</span>
+                  <button onClick={() => { setBulkValidated(null); setBulkFile(null); setBulkResult(null); }} className="ml-auto text-[11px] text-neutral-500 hover:text-white underline">Replace file</button>
+                </div>
+
+                {/* Preview table */}
+                {bulkValidated.validData?.length > 0 && (
+                  <div className="overflow-x-auto max-h-52 rounded-lg border border-[#222]">
+                    <table className="w-full text-[11px] text-left">
+                      <thead className="sticky top-0 bg-[#141414]">
+                        <tr className="border-b border-[#222] text-neutral-500 uppercase text-[10px] font-semibold">
+                          <th className="py-2 px-3">Name</th>
+                          <th className="py-2 px-3">Roll</th>
+                          <th className="py-2 px-3">Degree</th>
+                          <th className="py-2 px-3">Grade</th>
+                          <th className="py-2 px-3">Year</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#1c1c1c]">
+                        {bulkValidated.validData.slice(0, 10).map((row: any, i: number) => (
+                          <tr key={i} className="hover:bg-[#141414]">
+                            <td className="py-2 px-3 text-white">{row.studentName}</td>
+                            <td className="py-2 px-3 font-mono text-neutral-400">{row.rollNumber}</td>
+                            <td className="py-2 px-3 text-neutral-300">{row.degree}</td>
+                            <td className="py-2 px-3 text-neutral-400">{row.grade}</td>
+                            <td className="py-2 px-3 text-neutral-400">{row.passingYear}</td>
+                          </tr>
+                        ))}
+                        {bulkValidated.validData.length > 10 && (
+                          <tr><td colSpan={5} className="py-2 px-3 text-neutral-500 text-center">…and {bulkValidated.validData.length - 10} more rows</td></tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <button
+                  onClick={handleBulkIssue}
+                  disabled={bulkIssuing || !bulkValidated.validData?.length}
+                  className="w-full py-2.5 rounded-lg btn-primary text-[13px] font-semibold disabled:opacity-50"
+                >
+                  {bulkIssuing ? 'Queuing batch…' : `Issue ${bulkValidated.validData?.length ?? 0} Certificates`}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Issued Certificates Table */}

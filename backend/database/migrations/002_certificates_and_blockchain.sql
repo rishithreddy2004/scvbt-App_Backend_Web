@@ -2,6 +2,7 @@ CREATE TABLE certificates (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, uuid CHAR(36) NOT NULL UNIQUE, student_user_id BIGINT UNSIGNED NULL,
   university_user_id BIGINT UNSIGNED NOT NULL, student_name VARCHAR(120) NOT NULL, roll_number VARCHAR(64) NOT NULL,
   degree VARCHAR(180) NOT NULL, programme VARCHAR(180) NULL, grade VARCHAR(100) NOT NULL, passing_year SMALLINT UNSIGNED NOT NULL,
+  certificate_type VARCHAR(50) NOT NULL DEFAULT 'Degree Certificate',
   canonical_data TEXT NOT NULL, certificate_hash CHAR(66) NOT NULL UNIQUE,
   status ENUM('PENDING','CONFIRMED','REVOKED','FAILED') NOT NULL DEFAULT 'PENDING', issued_at DATETIME NULL,
   revoked_at DATETIME NULL, revocation_reason VARCHAR(500) NULL, pending_revocation_reason VARCHAR(500) NULL,

@@ -132,6 +132,24 @@ class ApiClient {
     return this.token;
   }
 
+  private async requestMultipart<T>(path: string, formData: FormData): Promise<ApiResponse<T>> {
+    const headers: Record<string, string> = { 'Accept': 'application/json' };
+    if (this.token) headers['Authorization'] = `Bearer ${this.token}`;
+    try {
+      const res = await fetch(`${BASE_URL}${path}`, { method: 'POST', headers, body: formData });
+      const text = await res.text();
+      let json: any = {};
+      try { json = text ? JSON.parse(text) : {}; } catch { json = { success: false, error: { code: 'INVALID_RESPONSE', message: `Server error (HTTP ${res.status}).` } }; }
+      if (!res.ok || json.success === false) {
+        const errorMsg = json.message || json.error?.message || `Request failed with status ${res.status}`;
+        return { success: false, message: errorMsg, error: { code: `HTTP_${res.status}`, message: errorMsg } };
+      }
+      return json as ApiResponse<T>;
+    } catch (err: any) {
+      return { success: false, error: { code: 'NETWORK_ERROR', message: err.message || 'Network error.' } };
+    }
+  }
+
   private async request<T>(path: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -296,6 +314,19 @@ class ApiClient {
   public async recordCertificate(certificateId: number) {
     return this.request<any>(`/university/certificates/${certificateId}/record`, {
       method: 'POST',
+    });
+  }
+
+  public async uploadBulkValidate(file: File) {
+    const fd = new FormData();
+    fd.append('file', file);
+    return this.requestMultipart<any>('/university/certificates/bulk/validate', fd);
+  }
+
+  public async createBulkBatch(rows: any[], sourceFileName: string) {
+    return this.request<any>('/university/certificates/bulk', {
+      method: 'POST',
+      body: JSON.stringify({ rows, sourceFileName }),
     });
   }
 
