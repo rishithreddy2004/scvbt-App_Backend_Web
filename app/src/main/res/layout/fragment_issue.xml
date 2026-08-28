@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/scvbt_background">
+    <androidx.core.widget.NestedScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/issueActionBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/space_page" android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_xl">
+            <TextView style="@style/TextAppearance.SCVBT.ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Issue certificate"/>
+            <TextView style="@style/TextAppearance.SCVBT.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:text="Create a verifiable credential for one student."/>
+            <TextView style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:text="STUDENT DETAILS"/>
+            <include android:id="@+id/rollNumber" layout="@layout/item_form_field"/>
+            <include android:id="@+id/studentName" layout="@layout/item_form_field"/>
+            <TextView style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:text="ACADEMIC DETAILS"/>
+            <include android:id="@+id/certificateType" layout="@layout/item_form_field"/>
+            <include android:id="@+id/programme" layout="@layout/item_form_field"/>
+            <include android:id="@+id/institution" layout="@layout/item_form_field"/>
+            <include android:id="@+id/grade" layout="@layout/item_form_field"/>
+            <include android:id="@+id/year" layout="@layout/item_form_field"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="@dimen/space_2xl" android:background="@color/scvbt_border"/>
+            <TextView style="@style/TextAppearance.SCVBT.SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:text="Issuance tools"/>
+            <TextView style="@style/TextAppearance.SCVBT.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:layout_marginBottom="@dimen/space_lg" android:text="Manage certificate issuance, batches, revocations, and history."/>
+            <include android:id="@+id/bulkCard" layout="@layout/layout_action_card"/>
+            <include android:id="@+id/revokeCard" layout="@layout/layout_action_card" android:layout_marginTop="@dimen/space_sm"/>
+            <include android:id="@+id/analyticsCard" layout="@layout/layout_action_card" android:layout_marginTop="@dimen/space_sm"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:id="@+id/issueActionBar" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@color/scvbt_background" android:orientation="vertical" android:paddingHorizontal="@dimen/space_page" android:paddingTop="@dimen/space_md" android:paddingBottom="@dimen/space_lg" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="@dimen/space_md" android:background="@color/scvbt_border"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/reviewButton" style="@style/Widget.Scvbt.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Review certificate"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

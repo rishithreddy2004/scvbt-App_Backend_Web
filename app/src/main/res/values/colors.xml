@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="scvbt_background">#080C14</color>
+    <color name="scvbt_surface">#101722</color>
+    <color name="scvbt_surface_high">#182232</color>
+    <color name="scvbt_surface_pressed">#202D40</color>
+    <color name="scvbt_primary">#2878FF</color>
+    <color name="scvbt_primary_pressed">#0F5EDB</color>
+    <color name="scvbt_primary_soft">#1F2E48</color>
+    <color name="scvbt_text">#F5F7FB</color>
+    <color name="scvbt_text_secondary">#A5B0C2</color>
+    <color name="scvbt_text_tertiary">#748198</color>
+    <color name="scvbt_border">#29364A</color>
+    <color name="scvbt_divider">#202B3B</color>
+    <color name="scvbt_success">#35C779</color>
+    <color name="scvbt_warning">#F4B740</color>
+    <color name="scvbt_error">#F06470</color>
+    <color name="scvbt_transparent">#00000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

@@ -1,0 +1,73 @@
+# ==========================================
+# SCVBT Master Git Ignore Rules
+# ==========================================
+
+# Environment & Sensitive Credentials
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+local.properties
+google-services.json
+secrets/
+
+# IDEs & OS Metadata
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Android & Gradle Build Output
+.gradle/
+/build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Node.js / Web Dependencies & Distributions
+node_modules/
+web/node_modules/
+web/dist/
+web/dist-ssr/
+web/*.log
+web/.env*
+!web/.env.example
+
+# Backend (PHP / Composer / Storage)
+backend/vendor/
+backend/.env
+backend/.env.local
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+backend/storage/exports/*
+!backend/storage/exports/.gitkeep
+backend/storage/db_data/
+
+# Blockchain / Hardhat Contracts & Deployments
+blockchain/node_modules/
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain/
+blockchain/typechain-types/
+blockchain/coverage/
+blockchain/coverage.json
+blockchain/deployed.env
+blockchain/.env

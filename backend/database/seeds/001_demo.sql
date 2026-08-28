@@ -1,0 +1,1 @@
+-- Optional local development seed. Password hashes and accounts are intentionally not embedded.

@@ -1,0 +1,1 @@
+package com.simats.scvbt.models; public final class CertificateTimelineEvent{public final String title,description,date,status,reference;public CertificateTimelineEvent(String t,String d,String when,String s,String r){title=t;description=d;date=when;status=s;reference=r;}}

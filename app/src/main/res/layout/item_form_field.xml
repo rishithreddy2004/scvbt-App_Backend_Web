@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Widget.Scvbt.Input"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md"
+    app:counterEnabled="false">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/input"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionNext"
+        android:inputType="textCapWords" android:maxLines="1" android:textColor="@color/scvbt_text" android:textColorHint="@color/scvbt_text_secondary"/>
+</com.google.android.material.textfield.TextInputLayout>

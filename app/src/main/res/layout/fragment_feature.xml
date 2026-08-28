@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scvbt_background"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/space_page"
+        android:paddingEnd="@dimen/space_page"
+        android:paddingBottom="@dimen/space_xl">
+
+        <TextView
+            android:id="@+id/title"
+            style="@style/TextAppearance.SCVBT.ScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:layout_marginEnd="@dimen/space_sm"
+            app:layout_constraintEnd_toStartOf="@id/headerAction"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/headerAction"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/touch_target"
+            android:minWidth="0dp"
+            android:paddingStart="@dimen/space_sm"
+            android:paddingEnd="@dimen/space_sm"
+            android:textAllCaps="false"
+            android:textColor="@color/scvbt_primary"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/title" />
+
+        <TextView
+            android:id="@+id/subtitle"
+            style="@style/TextAppearance.SCVBT.BodySecondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title" />
+
+        <LinearLayout
+            android:id="@+id/metrics"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/subtitle">
+            <include android:id="@+id/metricOne" layout="@layout/item_stat_compact" />
+            <include android:id="@+id/metricTwo" layout="@layout/item_stat_compact" />
+            <include android:id="@+id/metricThree" layout="@layout/item_stat_compact" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/infoCard"
+            style="@style/Widget.Scvbt.Card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/metrics">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_lg">
+                <TextView android:id="@+id/infoTitle" style="@style/TextAppearance.SCVBT.SectionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/infoBody" style="@style/TextAppearance.SCVBT.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout android:id="@+id/form" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:orientation="vertical" android:visibility="gone" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/infoCard">
+            <include android:id="@+id/fieldOne" layout="@layout/item_form_field" />
+            <include android:id="@+id/fieldTwo" layout="@layout/item_form_field" />
+            <include android:id="@+id/fieldThree" layout="@layout/item_form_field" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/switches" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:orientation="vertical" android:showDividers="middle" android:divider="@drawable/divider_feature" android:visibility="gone" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/infoCard">
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchOne" android:layout_width="match_parent" android:layout_height="64dp" />
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchTwo" android:layout_width="match_parent" android:layout_height="64dp" />
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchThree" android:layout_width="match_parent" android:layout_height="64dp" />
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchFour" android:layout_width="match_parent" android:layout_height="64dp" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:visibility="gone" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/infoCard" />
+
+        <LinearLayout android:id="@+id/stateContainer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_2xl" android:orientation="vertical" android:visibility="gone" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/subtitle">
+            <include android:id="@+id/offlineState" layout="@layout/layout_state_offline" />
+            <include android:id="@+id/errorState" layout="@layout/layout_state_error" />
+            <include android:id="@+id/loadingState" layout="@layout/layout_state_loading" />
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.Barrier android:id="@+id/contentBarrier" android:layout_width="wrap_content" android:layout_height="wrap_content" app:barrierDirection="bottom" app:constraint_referenced_ids="infoCard,form,switches,progress,stateContainer" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/contentBarrier" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/primaryButton" style="@style/Widget.Scvbt.Button" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_lg" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/list" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,2 @@
+package com.simats.scvbt.models;
+public final class BlockchainNetworkConfig{public final String networkName,chainId,currencySymbol,contractAddress,explorerLabel,gasUnit,referenceGasPrice;public final boolean testnet;public BlockchainNetworkConfig(String n,String id,String symbol,String address,String explorer,String gas,String gasPrice,boolean test){networkName=n;chainId=id;currencySymbol=symbol;contractAddress=address;explorerLabel=explorer;gasUnit=gas;referenceGasPrice=gasPrice;testnet=test;}}

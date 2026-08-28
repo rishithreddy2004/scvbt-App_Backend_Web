@@ -1,0 +1,1 @@
+package com.simats.scvbt.models; public final class BlockchainBlock{public final String number,timestamp,validator,gasUsed;public final int transactions,certificates;public BlockchainBlock(String n,String time,int tx,int cert,String validator,String gas){number=n;timestamp=time;transactions=tx;certificates=cert;this.validator=validator;gasUsed=gas;}}
