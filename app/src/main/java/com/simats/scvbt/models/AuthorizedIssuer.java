@@ -1,0 +1,1 @@
+package com.simats.scvbt.models; public final class AuthorizedIssuer{public enum Status{ACTIVE,REVOKED}public final String institution,wallet,date;public final int certificateCount;public final Status status;public AuthorizedIssuer(String i,String w,Status s,String d,int count){institution=i;wallet=w;status=s;date=d;certificateCount=count;}}

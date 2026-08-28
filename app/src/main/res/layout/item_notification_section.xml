@@ -1,0 +1,1 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/sectionTitle" style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_sm" android:textColor="@color/scvbt_text_secondary" android:textStyle="bold" />

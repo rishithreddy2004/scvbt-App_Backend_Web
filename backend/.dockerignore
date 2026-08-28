@@ -1,0 +1,14 @@
+.env
+.git
+.github
+.idea
+.phpunit.cache
+coverage
+storage/logs/*
+storage/uploads/*
+storage/exports/*
+tests
+vendor
+Dockerfile*
+docker-compose*.yml
+README.md

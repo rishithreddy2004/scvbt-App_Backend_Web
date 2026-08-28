@@ -1,0 +1,9 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_main_graph" app:startDestination="@id/nav_home">
+ <fragment android:id="@+id/nav_home" android:name="com.simats.scvbt.fragments.StudentHomeFragment" android:label="Home"/>
+ <fragment android:id="@+id/nav_verify" android:name="com.simats.scvbt.fragments.VerifyFragment" android:label="Verify"/>
+ <fragment android:id="@+id/nav_issue" android:name="com.simats.scvbt.fragments.IssueCertificateFragment" android:label="Issue"/>
+ <fragment android:id="@+id/nav_chain" android:name="com.simats.scvbt.fragments.ChainFragment" android:label="Network"/>
+ <fragment android:id="@+id/nav_profile" android:name="com.simats.scvbt.fragments.ProfileFragment" android:label="Profile"/>
+ <fragment android:id="@+id/flowFragment" android:name="com.simats.scvbt.fragments.FlowFragment" android:label="SCVBT"><argument android:name="screen" app:argType="string" android:defaultValue="detail"/></fragment>
+ <fragment android:id="@+id/featureFragment" android:name="com.simats.scvbt.fragments.FeatureFragment" android:label="SCVBT"><argument android:name="feature" app:argType="string" android:defaultValue="about"/></fragment>
+</navigation>

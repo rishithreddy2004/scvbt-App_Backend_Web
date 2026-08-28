@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Scvbt" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/scvbt_primary</item><item name="colorPrimaryVariant">@color/scvbt_primary_pressed</item><item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/scvbt_success</item><item name="colorOnSecondary">@color/scvbt_background</item><item name="colorSurface">@color/scvbt_surface</item><item name="colorOnSurface">@color/scvbt_text</item><item name="colorOnBackground">@color/scvbt_text</item>
+        <item name="android:textColorPrimary">@color/scvbt_text</item><item name="android:textColorSecondary">@color/scvbt_text_secondary</item><item name="android:colorAccent">@color/scvbt_primary</item><item name="actionMenuTextColor">@color/scvbt_text</item>
+        <item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">false</item><item name="android:statusBarColor">@color/scvbt_background</item><item name="android:navigationBarColor">@color/scvbt_background</item><item name="android:windowBackground">@color/scvbt_background</item>
+    </style>
+    <style name="Theme.Scvbt.Splash" parent="Theme.Scvbt"><item name="android:windowBackground">@color/scvbt_background</item></style>
+</resources>

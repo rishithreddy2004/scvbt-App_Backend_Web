@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Scvbt.Splash" parent="Theme.Scvbt">
+        <item name="android:windowSplashScreenBackground">@color/scvbt_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_scvbt_logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/scvbt_surface_high</item>
+        <item name="android:windowSplashScreenAnimationDuration">300</item>
+        <item name="android:windowBackground">@color/scvbt_background</item>
+    </style>
+</resources>

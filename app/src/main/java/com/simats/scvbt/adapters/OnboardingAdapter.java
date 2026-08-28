@@ -1,0 +1,2 @@
+package com.simats.scvbt.adapters;import androidx.annotation.NonNull;import androidx.fragment.app.*;import androidx.viewpager2.adapter.FragmentStateAdapter;import com.simats.scvbt.fragments.OnboardingPageFragment;
+public class OnboardingAdapter extends FragmentStateAdapter{public OnboardingAdapter(@NonNull FragmentActivity a){super(a);}@NonNull public Fragment createFragment(int p){return OnboardingPageFragment.newInstance(p);}public int getItemCount(){return 3;}}

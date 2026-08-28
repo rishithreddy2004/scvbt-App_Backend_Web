@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/scvbt_background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/actionBar"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="@dimen/space_page" android:paddingTop="@dimen/space_lg" android:paddingBottom="@dimen/space_xl">
+            <TextView style="@style/TextAppearance.SCVBT.ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Verify a certificate"/>
+            <TextView style="@style/TextAppearance.SCVBT.BodySecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:text="Check an SCVBT credential against its blockchain record."/>
+            <TextView style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:text="SEARCH METHOD" android:textColor="@color/scvbt_text_secondary"/>
+            <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/modes" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" app:singleSelection="true" app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton android:id="@+id/modeHash" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="@dimen/touch_target" android:layout_weight="1" android:text="Hash" android:textAllCaps="false"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/modeRoll" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="@dimen/touch_target" android:layout_weight="1" android:text="Roll no." android:textAllCaps="false"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/modeQr" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="@dimen/touch_target" android:layout_weight="1" android:text="QR" android:textAllCaps="false"/>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/inputLayout" style="@style/Widget.Scvbt.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:hint="Certificate hash" app:startIconDrawable="@drawable/ic_flow_hash">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/input" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionDone" android:inputType="textNoSuggestions" android:maxLines="1" android:textColor="@color/scvbt_text"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/helper" style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_sm" android:text="Paste the 66-character certificate hash."/>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/institutionLayout" style="@style/Widget.Scvbt.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_md" android:hint="Institution (optional)" android:visibility="gone">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/institution" android:layout_width="match_parent" android:layout_height="wrap_content" android:imeOptions="actionDone" android:inputType="textCapWords" android:maxLines="1" android:textColor="@color/scvbt_text"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout android:id="@+id/qrCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xl" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center_vertical" android:minHeight="72dp" android:orientation="horizontal" android:paddingVertical="@dimen/space_md">
+                <ImageView android:id="@+id/qrIcon" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_flow_icon" android:contentDescription="@null" android:padding="9dp" android:src="@drawable/ic_flow_scan" app:tint="@color/scvbt_primary"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/space_lg" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/qrTitle" style="@style/TextAppearance.SCVBT.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Scan certificate QR" android:textStyle="bold"/>
+                    <TextView android:id="@+id/qrMessage" style="@style/TextAppearance.SCVBT.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_xs" android:text="Use the QR code printed on the credential."/>
+                </LinearLayout>
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" android:src="@drawable/ic_flow_chevron" app:tint="@color/scvbt_text_secondary"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:id="@+id/actionBar" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@color/scvbt_background" android:orientation="vertical" android:paddingHorizontal="@dimen/space_page" android:paddingTop="@dimen/space_md" android:paddingBottom="@dimen/space_lg" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="@dimen/space_md" android:background="@color/scvbt_border"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/verifyButton" style="@style/Widget.Scvbt.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Verify certificate"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
