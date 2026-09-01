@@ -512,11 +512,101 @@ public class FlowFragment extends Fragment {
 
     private void saveDownload(Uri destination) {
         String extension = pendingDownloadFormat == null ? "pdf" : pendingDownloadFormat;
+        if ("pdf".equals(extension) && hasCertificateArgs()) {
+            saveCertificateDesignPdf(destination);
+            return;
+        }
         setBusy("Preparing download", "Saving " + extension.toUpperCase(java.util.Locale.ROOT) + " export.");
         api.downloadToUri("certificates/" + ApiData.enc(certificateId) + "/download/" + extension, destination, new AuthApi.Callback<Void>() {
             @Override public void onSuccess(Void value) { if (binding != null) { toast("Certificate saved"); reset(); download(); } }
             @Override public void onError(ApiException error) { if (binding != null) errorState("Download failed", error.getMessage()); }
         });
+    }
+
+    private void saveCertificateDesignPdf(Uri destination) {
+        setBusy("Preparing download", "Rendering certificate design.");
+        new Handler(Looper.getMainLooper()).post(() -> {
+            if (binding == null || getContext() == null) return;
+            try {
+                Certificate c = certificateFromArgs();
+                String institution = c.issuer;
+                String instText = (institution == null || institution.isEmpty() || institution.equalsIgnoreCase("University"))
+                        ? "SAVEETHA UNIVERSITY" : institution.toUpperCase();
+                if (!instText.contains("UNIVERSITY") && !instText.contains("COLLEGE") && !instText.contains("INSTITUTE"))
+                    instText += " UNIVERSITY";
+                String cleanType = (c.certificateType == null || c.certificateType.isEmpty() ? "DEGREE" : c.certificateType.toUpperCase())
+                        .replace(" CERTIFICATE", "").replace("CERTIFICATE", "").trim();
+                if (cleanType.isEmpty()) cleanType = "DEGREE";
+
+                android.view.View root = android.view.LayoutInflater.from(requireContext())
+                        .inflate(R.layout.activity_certificate_view, null, false);
+                android.view.View container = root.findViewById(R.id.certificateContainer);
+
+                ((android.widget.TextView) root.findViewById(R.id.tvInstitution)).setText(instText);
+                android.widget.TextView tvSig = root.findViewById(R.id.tvSignature);
+                if (tvSig != null) tvSig.setText(pdfTitleCase(institution == null || institution.isEmpty() || institution.equalsIgnoreCase("University") ? "Saveetha" : institution));
+                String studentName = (c.student == null || c.student.isEmpty() || "Student".equalsIgnoreCase(c.student)) ? "Unknown Student" : c.student;
+                ((android.widget.TextView) root.findViewById(R.id.tvStudentName)).setText(studentName);
+                ((android.widget.TextView) root.findViewById(R.id.tvDegree)).setText(pdfTitleCase(c.title == null ? "Certificate" : c.title));
+                ((android.widget.TextView) root.findViewById(R.id.tvType)).setText("OF " + cleanType + " COMPLETION");
+                android.widget.TextView tvRoll = root.findViewById(R.id.tvRoll);
+                if (c.roll != null && !c.roll.isEmpty()) tvRoll.setText("Roll No: " + c.roll);
+                else tvRoll.setVisibility(android.view.View.GONE);
+                android.widget.TextView tvGrade = root.findViewById(R.id.tvGrade);
+                if (c.grade != null && !c.grade.isEmpty()) {
+                    String gt = "with Grade / CGPA: " + c.grade;
+                    if (c.year != null && !c.year.isEmpty() && !"0".equals(c.year)) gt += " \u00b7 Class of " + c.year;
+                    tvGrade.setText(gt);
+                } else tvGrade.setVisibility(android.view.View.GONE);
+                String date = c.issuedAt;
+                if (date != null && date.contains("T")) date = date.substring(0, date.indexOf("T"));
+                ((android.widget.TextView) root.findViewById(R.id.tvDate)).setText("Date: " + (date == null ? "" : date));
+                ((android.widget.TextView) root.findViewById(R.id.tvHash)).setText("Hash: " + (c.hash == null ? "" : c.hash));
+                String uuid = (c.id == null || c.id.isEmpty()) ? certificateId : c.id;
+                android.graphics.Bitmap qrBmp = com.simats.scvbt.utils.QrGenerator.generate("scvbt://verify?uuid=" + uuid, 300);
+                if (qrBmp != null) ((android.widget.ImageView) root.findViewById(R.id.ivQr)).setImageBitmap(qrBmp);
+
+                int widthPx = 1080;
+                container.measure(
+                    android.view.View.MeasureSpec.makeMeasureSpec(widthPx, android.view.View.MeasureSpec.EXACTLY),
+                    android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED));
+                container.layout(0, 0, container.getMeasuredWidth(), container.getMeasuredHeight());
+
+                android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
+                    container.getMeasuredWidth(), container.getMeasuredHeight(), android.graphics.Bitmap.Config.ARGB_8888);
+                android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
+                cv.drawColor(android.graphics.Color.WHITE);
+                container.draw(cv);
+
+                new Thread(() -> {
+                    android.graphics.pdf.PdfDocument pdf = new android.graphics.pdf.PdfDocument();
+                    android.graphics.pdf.PdfDocument.PageInfo pi =
+                        new android.graphics.pdf.PdfDocument.PageInfo.Builder(bmp.getWidth(), bmp.getHeight(), 1).create();
+                    android.graphics.pdf.PdfDocument.Page page = pdf.startPage(pi);
+                    page.getCanvas().drawBitmap(bmp, 0, 0, null);
+                    pdf.finishPage(page);
+                    try {
+                        java.io.OutputStream os = requireContext().getContentResolver().openOutputStream(destination);
+                        if (os != null) { pdf.writeTo(os); os.close(); }
+                        pdf.close(); bmp.recycle();
+                        new Handler(Looper.getMainLooper()).post(() -> { if (binding != null) { toast("Certificate PDF saved"); reset(); download(); } });
+                    } catch (Exception e) {
+                        pdf.close(); bmp.recycle();
+                        new Handler(Looper.getMainLooper()).post(() -> { if (binding != null) errorState("Download failed", e.getMessage()); });
+                    }
+                }).start();
+            } catch (Exception e) {
+                if (binding != null) errorState("Download failed", e.getMessage());
+            }
+        });
+    }
+
+    private static String pdfTitleCase(String s) {
+        if (s == null || s.isEmpty()) return s;
+        String[] words = s.split(" ");
+        StringBuilder sb = new StringBuilder();
+        for (String w : words) if (!w.isEmpty()) sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1).toLowerCase()).append(" ");
+        return sb.toString().trim();
     }
 
     private void openFeature(String target, String id) {
