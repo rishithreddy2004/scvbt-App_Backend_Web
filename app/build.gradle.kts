@@ -19,7 +19,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "\"${providers.gradleProperty("SCVBT_API_BASE_URL").orNull ?: "http://10.182.87.173:8080/api/v1/"}\""
+            "\"${providers.gradleProperty("SCVBT_API_BASE_URL").orNull ?: "http://10.211.208.173:8080/api/v1/"}\""
         )
     }
 

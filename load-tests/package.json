@@ -1,0 +1,14 @@
+{
+  "name": "load-tests",
+  "version": "1.0.0",
+  "description": "SCVBT API Baseline and Load Performance Testing Suite",
+  "main": "tests/load-runner.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/load-runner.js",
+    "generate-report": "node generate-report.js"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

@@ -17,3 +17,4 @@ node_modules/
 artifacts/
 cache/
 blockchain/deployed.env
+.idea/
