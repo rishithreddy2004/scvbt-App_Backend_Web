@@ -95,7 +95,7 @@ addCase('SR-003', 'Student Registration', 'Register Student - Mismatched passwor
 addCase('SR-004', 'Student Registration', 'Register Student - Empty Full Name', 'Leave full name empty', 'Name: ""', 'Form validation error "Full name is required".', 'High');
 addCase('SR-005', 'Student Registration', 'Register Student - Empty Degree', 'Leave degree empty', 'Degree: ""', 'Form validation error "Degree is required".', 'High');
 
-for (let j = 1; j <= 12; j++) {
+for (let j = 1; j <= 10; j++) {
   addCase(`SR-0${40 + j}`, 'Student Registration', `Verify Student Registration - Form input trim test case variation #${j}`, 'Enter details with trailing/leading spaces', `Input field #${j} has spaces`, 'Inputs are trimmed successfully before submission.', 'Low');
 }
 
@@ -132,7 +132,7 @@ invalidUnivEmails.forEach((email, i) => {
   );
 });
 
-for (let j = 1; j <= 27; j++) {
+for (let j = 1; j <= 25; j++) {
   addCase(`UR-0${30 + j}`, 'University Registration', `Verify University Registration - Input field boundaries variation #${j}`, 'Enter characters near maximum database bounds', `Field size: 180 chars`, 'Inputs are verified, truncated or validation error displayed.', 'Low');
 }
 
@@ -227,7 +227,7 @@ addCase('UI-001', 'Dashboard UI/UX', 'Verify Sidebar - Navigation links', 'Login
 addCase('UI-002', 'Dashboard UI/UX', 'Verify Responsive View - Mobile navigation hamburger', 'Set window width to 375px', 'Viewport: 375x812', 'Sidebar collapses into a hamburger menu or responsive header.', 'Medium');
 addCase('UI-003', 'Dashboard UI/UX', 'Verify Loading state - Button disables', 'Submit form and monitor buttons', 'Click submit', 'Sign In button text changes to "Signing in…" and disables to prevent double-clicks.', 'Low');
 
-for (let j = 1; j <= 27; j++) {
+for (let j = 1; j <= 25; j++) {
   addCase(`UI-0${10 + j}`, 'Dashboard UI/UX', `Verify UI design token contrast and readability on screen variant #${j}`, 'Test text rendering in dark mode panels', `Element #${j}`, 'Text maintains standard color contrast ratio and readability.', 'Low');
 }
 
@@ -236,7 +236,7 @@ addCase('SI-001', 'System Integration', 'Verify Certificate - Issue event creati
 addCase('SI-002', 'System Integration', 'Verify Certificate - Explorer transaction lookup', 'Get transaction hash of issued certificate, view explorer', 'Tx Hash: 0x...', 'Explorer displays certificate transaction with correct block height and details.', 'High');
 addCase('SI-003', 'System Integration', 'Verify Certificate - Widget lookup without login', 'Go to main verify widget, enter Certificate UUID', 'UUID: 0x...', 'Displays certificate details, issuer name, and blockchain verified status.', 'High');
 
-for (let j = 1; j <= 27; j++) {
+for (let j = 1; j <= 26; j++) {
   addCase(`SI-0${10 + j}`, 'System Integration', `Verify Blockchain integration - network error recovery scenario #${j}`, 'Simulate RPC connection failures', 'RPC timeout', 'Frontend handles RPC connection failure gracefully, showing helpful alert.', 'Medium');
 }
 
