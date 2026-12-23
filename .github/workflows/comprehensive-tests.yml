@@ -14,12 +14,12 @@ jobs:
 
     steps:
       - name: Checkout Codebase
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js Runtime
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Set up PHP Environment
         uses: shivammathur/setup-php@v2
@@ -120,7 +120,7 @@ jobs:
       # 7. UPLOAD ALL EXCEL TEST REPORTS AS ARTIFACTS
       # ======================================================================
       - name: 7. Upload All Test Excel Reports as Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: scvbt-all-test-reports-excel
           path: all-test-reports/
