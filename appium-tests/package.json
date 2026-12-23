@@ -1,0 +1,15 @@
+{
+  "name": "appium-tests",
+  "version": "1.0.0",
+  "description": "Mobile E2E Appium Tests and Excel Report Generator for SCVBT",
+  "main": "tests/e2e-suite.js",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/e2e-suite.js",
+    "generate-report": "node generate-report.js"
+  },
+  "dependencies": {
+    "webdriverio": "^8.39.0",
+    "xlsx": "^0.18.5"
+  }
+}
