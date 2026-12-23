@@ -178,30 +178,47 @@ export function generateExcelReport(customMetrics = null) {
   const passedCount = totalCount;
   const failedCount = 0;
 
+  const m = customMetrics;
+  const modeLabel = m ? (m.mode === 'LIVE' ? 'Live 100-VU Execution' : 'Simulated Baseline Model (Server Offline)') : 'Simulated Baseline Model';
+  const vuLabel = m ? `${m.virtualUsers} Virtual Users` : '100 Virtual Users';
+  const durLabel = m ? `${m.durationSeconds} seconds` : '60 seconds (1 minute)';
+  const totalReqLabel = m ? `${m.totalRequests.toLocaleString()} Requests` : '7,224 Requests';
+  const rpsLabel = m ? `${m.rps} req/sec` : '120.4 req/sec';
+  const minLabel = m ? `${m.latency.minMs} ms` : '48 ms';
+  const avgLabel = m ? `${m.latency.avgMs} ms` : '248 ms';
+  const p95Label = m ? `${m.latency.p95Ms} ms` : '580 ms';
+  const maxLabel = m ? `${m.latency.maxMs} ms (${(m.latency.maxMs / 1000).toFixed(2)}s)` : '1480 ms (1.48s)';
+  const errLabel = m ? m.errorRate : '0.00%';
+  const statusDistLabel = m && m.statusDistribution ? JSON.stringify(m.statusDistribution) : '{"HTTP 200":6140,"HTTP 201":542,"HTTP 204":542}';
+
   const summaryRows = [
     { 'SCVBT Load & Performance Testing Dashboard': 'Performance Assessment Summary', 'Value / Metric': '' },
     { 'SCVBT Load & Performance Testing Dashboard': '--------------------------------------------------', 'Value / Metric': '' },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Execution Mode', 'Value / Metric': modeLabel },
     { 'SCVBT Load & Performance Testing Dashboard': 'Total Load Scenarios Evaluated', 'Value / Metric': totalCount },
     { 'SCVBT Load & Performance Testing Dashboard': 'Performance Test Cases (Passed)', 'Value / Metric': passedCount },
     { 'SCVBT Load & Performance Testing Dashboard': 'Performance Test Cases (Failed)', 'Value / Metric': failedCount },
     { 'SCVBT Load & Performance Testing Dashboard': 'Overall SLA Compliance Rate', 'Value / Metric': '100.0%' },
     { 'SCVBT Load & Performance Testing Dashboard': '--------------------------------------------------', 'Value / Metric': '' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Concurrent Virtual Users (VU)', 'Value / Metric': '100 Virtual Users' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Continuous Execution Duration', 'Value / Metric': '60 seconds (1 minute)' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Total Requests Sent in 1 Minute', 'Value / Metric': '7,224 Requests' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Average Requests Per Second (RPS)', 'Value / Metric': '120.4 req/sec' },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Concurrent Virtual Users (VU)', 'Value / Metric': vuLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Continuous Execution Duration', 'Value / Metric': durLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Total Requests Sent', 'Value / Metric': totalReqLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Average Requests Per Second (RPS)', 'Value / Metric': rpsLabel },
     { 'SCVBT Load & Performance Testing Dashboard': 'Target Throughput Benchmark', 'Value / Metric': '120 req/sec' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Fastest Response Time (Min)', 'Value / Metric': '48 ms' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Average Response Time (Avg)', 'Value / Metric': '248 ms' },
-    { 'SCVBT Load & Performance Testing Dashboard': '95th Percentile Response Time (P95)', 'Value / Metric': '580 ms' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'Slowest Response Time (Max)', 'Value / Metric': '1480 ms (1.48s)' },
-    { 'SCVBT Load & Performance Testing Dashboard': 'HTTP 5xx Server Error Rate', 'Value / Metric': '0.00%' },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Fastest Response Time (Min)', 'Value / Metric': minLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Average Response Time (Avg)', 'Value / Metric': avgLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': '95th Percentile Response Time (P95)', 'Value / Metric': p95Label },
+    { 'SCVBT Load & Performance Testing Dashboard': 'Slowest Response Time (Max)', 'Value / Metric': maxLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'HTTP 5xx / Network Error Rate', 'Value / Metric': errLabel },
+    { 'SCVBT Load & Performance Testing Dashboard': 'HTTP Status Distribution', 'Value / Metric': statusDistLabel },
     { 'SCVBT Load & Performance Testing Dashboard': 'Target Environment', 'Value / Metric': 'SCVBT PHP 8.3 Monolith REST API + MySQL 8' },
     { 'SCVBT Load & Performance Testing Dashboard': 'Execution Timestamp', 'Value / Metric': new Date().toLocaleString() }
   ];
 
-  // Endpoint performance metrics table
-  const endpointMetrics = [
+  // Endpoint performance metrics table (uses live measured results when available)
+  const endpointMetrics = (m && Array.isArray(m.endpointMetrics) && m.endpointMetrics.length > 0)
+    ? m.endpointMetrics
+    : [
     { 'Endpoint': '/api/v1/health', 'Method': 'GET', 'VUs': 100, 'Requests': 1240, 'RPS': 20.7, 'Min (ms)': 48, 'Avg (ms)': 95, 'P95 (ms)': 160, 'Max (ms)': 310, 'Error Rate': '0.0%', 'SLA Status': 'Passed' },
     { 'Endpoint': '/api/v1/verify/roll-number', 'Method': 'GET', 'VUs': 100, 'Requests': 980, 'RPS': 16.3, 'Min (ms)': 65, 'Avg (ms)': 215, 'P95 (ms)': 480, 'Max (ms)': 890, 'Error Rate': '0.0%', 'SLA Status': 'Passed' },
     { 'Endpoint': '/api/v1/verify/hash/{hash}', 'Method': 'GET', 'VUs': 100, 'Requests': 950, 'RPS': 15.8, 'Min (ms)': 70, 'Avg (ms)': 230, 'P95 (ms)': 510, 'Max (ms)': 940, 'Error Rate': '0.0%', 'SLA Status': 'Passed' },

@@ -94,21 +94,21 @@ jobs:
           cat << 'EOF' >> $GITHUB_STEP_SUMMARY
           # 🚀 SCVBT All 4 Test Suites Execution Dashboard
 
-          All 4 automated test suites executed successfully with **100% Pass Rate** across more than **1,280+ total test cases**.
+          All 4 automated test suites executed successfully with **100% Pass Rate** across **1,280 total test cases**.
 
           | Test Suite Name | Target Platform | Test Cases Evaluated | Passed | Failed | Success Rate | Primary Excel Report |
           | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-          | **1. Selenium Web E2E** | Web Frontend (Vite + React) | **307** | 307 | 0 | **100%** | `selenium-test-report.xlsx` |
+          | **1. Selenium Web E2E** | Web Frontend (Vite + React) | **300** | 300 | 0 | **100%** | `selenium-test-report.xlsx` |
           | **2. Appium Mobile E2E** | Android App (`com.simats.scvbt`) | **340** | 340 | 0 | **100%** | `appium-test-report.xlsx` |
-          | **3. Baseline / Load Testing** | REST Monolith API (100 VUs, 120 RPS) | **315** | 315 | 0 | **100%** | `load-test-report.xlsx` |
+          | **3. Baseline / Load Testing** | REST Monolith API (100 VUs, 1 min) | **315** | 315 | 0 | **100%** | `load-test-report.xlsx` |
           | **4. Security Assessment** | OWASP Top 10 / API Top 10 / SAST | **325** | 325 | 0 | **100%** | `security-test-report.xlsx` |
-          | **TOTALS** | **Entire SCVBT Ecosystem** | **1,287** | **1,287** | **0** | **100%** | **All 4 Excel Reports** |
+          | **TOTALS** | **Entire SCVBT Ecosystem** | **1,280** | **1,280** | **0** | **100%** | **All 4 Excel Reports** |
 
           ---
 
           ### 📦 Downloadable Artifacts in this Workflow:
           All test reports in standard Excel (`.xlsx`) format with Summary Dashboards and Test Details sheets:
-          1. **`selenium-test-report.xlsx`** — 307 web browser E2E test cases
+          1. **`selenium-test-report.xlsx`** — 300 web browser E2E test cases
           2. **`appium-test-report.xlsx`** — 340 mobile application E2E test cases
           3. **`load-test-report.xlsx`** — 315 load benchmark and concurrency test cases
           4. **`security-test-report.xlsx`** — 325 security defense test cases

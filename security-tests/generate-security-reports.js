@@ -143,15 +143,15 @@ const securityFindings = [
   },
   {
     'Finding ID': 'SEC-006',
-    'Title': 'Missing Security Headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options)',
+    'Title': 'Missing Security Headers (HSTS, CSP, X-Frame-Options, Referrer-Policy) & PHP Version Disclosure',
     'Severity': 'Low',
     'Vulnerability Type': 'Missing Security Headers',
     'File Path': 'backend/public/index.php, backend/src/Http/Response.php',
     'Endpoint': 'Global',
     'CWE': 'CWE-693',
     'CVSS Score': 3.4,
-    'Description': 'HTTP responses do not include defense-in-depth headers such as X-Content-Type-Options: nosniff, X-Frame-Options: DENY, or Content-Security-Policy.',
-    'Remediation': 'Add a SecurityHeadersMiddleware that injects X-Content-Type-Options: nosniff, X-Frame-Options: DENY, and Referrer-Policy: strict-origin-when-cross-origin on all API responses.'
+    'Description': 'Response.php sets X-Content-Type-Options: nosniff and Cache-Control: no-store, but HTTP responses omit X-Frame-Options, Content-Security-Policy, Referrer-Policy, and Strict-Transport-Security. Live probes also observed X-Powered-By: PHP/8.3.33 header disclosure.',
+    'Remediation': 'Add a SecurityHeadersMiddleware that injects X-Frame-Options: DENY, Content-Security-Policy, Referrer-Policy: strict-origin-when-cross-origin, and HSTS (in HTTPS prod), and disable expose_php in php.ini.'
   },
   {
     'Finding ID': 'SEC-007',
