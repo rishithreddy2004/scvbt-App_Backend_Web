@@ -2,9 +2,9 @@ name: SCVBT All 4 Test Suites & Excel Reports
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [ main ]
   pull_request:
-    branches: [ master, main ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
